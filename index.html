@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#154 Kanban Project Manager — Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+      <rect x="3" y="3" width="42" height="42" rx="9" fill="#0f2e2b"/>
+      <rect x="10" y="11" width="8" height="26" rx="2" fill="#2dd4bf"/>
+      <rect x="20" y="11" width="8" height="17" rx="2" fill="#f5b544"/>
+      <rect x="30" y="11" width="8" height="21" rx="2" fill="#e8e3d8"/>
+      <rect x="12" y="14" width="4" height="3" rx="1" fill="#0f2e2b"/>
+      <rect x="22" y="14" width="4" height="3" rx="1" fill="#0f2e2b"/>
+      <rect x="32" y="14" width="4" height="3" rx="1" fill="#0f2e2b"/>
+    </svg>
+    <div>
+      <h1><span class="num">#154</span> Kanban Project Manager</h1>
+      <p class="level">Advanced &middot; TOUSI 280 Projects</p>
+    </div>
+  </div>
+  <div class="board-controls">
+    <label class="sr" for="boardSelect">Board</label>
+    <select id="boardSelect"></select>
+    <button id="newBoardBtn" class="btn btn-ghost" type="button">+ Board</button>
+    <button id="renameBoardBtn" class="btn btn-ghost" type="button">Rename</button>
+    <button id="deleteBoardBtn" class="btn btn-ghost btn-danger" type="button">Delete board</button>
+    <button id="exportBtn" class="btn btn-ghost" type="button">Export JSON</button>
+    <button id="importBtn" class="btn btn-ghost" type="button">Import JSON</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<section class="toolbar">
+  <input type="search" id="searchInput" placeholder="Search cards by title, description, assignee..." aria-label="Search cards">
+  <select id="labelFilter" aria-label="Filter by label"><option value="">All labels</option></select>
+  <select id="priorityFilter" aria-label="Filter by priority">
+    <option value="">All priorities</option>
+    <option value="low">Low</option>
+    <option value="medium">Medium</option>
+    <option value="high">High</option>
+    <option value="urgent">Urgent</option>
+  </select>
+  <button id="clearFiltersBtn" class="btn btn-ghost" type="button">Clear filters</button>
+  <span id="filterInfo" class="filter-info"></span>
+</section>
+
+<section class="stats" id="statsBar" aria-label="Board statistics"></section>
+
+<p id="message" class="message" role="status" aria-live="polite"></p>
+
+<main class="board-wrap">
+  <div id="board" class="board"></div>
+  <div class="add-column">
+    <input type="text" id="newColumnInput" placeholder="New column name" maxlength="40" aria-label="New column name">
+    <button id="addColumnBtn" class="btn btn-primary" type="button">+ Add column</button>
+  </div>
+</main>
+
+<!-- Card editor modal -->
+<div id="cardModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Edit card</h2>
+    <label>Title *
+      <input type="text" id="cardTitle" maxlength="120" placeholder="Card title">
+    </label>
+    <label>Description
+      <textarea id="cardDesc" rows="3" maxlength="1000" placeholder="Details..."></textarea>
+    </label>
+    <div class="grid2">
+      <label>Priority
+        <select id="cardPriority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+          <option value="urgent">Urgent</option>
+        </select>
+      </label>
+      <label>Due date
+        <input type="date" id="cardDue">
+      </label>
+      <label>Assignee
+        <input type="text" id="cardAssignee" maxlength="40" placeholder="Name">
+      </label>
+      <label>Labels (comma separated)
+        <input type="text" id="cardLabels" maxlength="120" placeholder="design, backend">
+      </label>
+    </div>
+    <label>Checklist (one item per line, prefix [x] when done)
+      <textarea id="cardChecklist" rows="4" placeholder="[x] First step&#10;Second step"></textarea>
+    </label>
+    <p id="modalError" class="error" role="alert"></p>
+    <div class="modal-actions">
+      <button id="deleteCardBtn" class="btn btn-danger" type="button">Delete card</button>
+      <span class="spacer"></span>
+      <button id="cancelCardBtn" class="btn btn-ghost" type="button">Cancel</button>
+      <button id="saveCardBtn" class="btn btn-primary" type="button">Save card</button>
+    </div>
+  </div>
+</div>
+
+<!-- Simple prompt modal (board/column names) -->
+<div id="promptModal" class="modal-backdrop" hidden>
+  <div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="promptTitle">
+    <h2 id="promptTitle">Name</h2>
+    <label><span id="promptLabel">Name</span>
+      <input type="text" id="promptInput" maxlength="60">
+    </label>
+    <p id="promptError" class="error" role="alert"></p>
+    <div class="modal-actions">
+      <span class="spacer"></span>
+      <button id="promptCancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+      <button id="promptOkBtn" class="btn btn-primary" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>Local-only board &mdash; data stays in this browser (localStorage). No account, no server sync.</p>
+  <p class="credit">Built by MITHAIGHAR TOUFIQ</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
