@@ -1,0 +1,23 @@
+{
+  "name": "154-kanban-project-manager",
+  "version": "1.0.0",
+  "description": "Kanban Project Manager - Express backend with boards, columns and cards REST API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "express",
+    "rest-api",
+    "nodejs"
+  ],
+  "author": "MITHAIGHAR TOUFIQ",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
